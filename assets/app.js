@@ -20,8 +20,344 @@ const graphic=id=>{
  pd1:'<path d="M14 34q80-23 157 3M12 43q80-23 161 3M12 84q80 23 161-3M14 93q80 23 157-3" stroke="currentColor" opacity=".2"/><g fill="currentColor" opacity=".12"><ellipse cx="86" cy="33" rx="15" ry="12"/><ellipse cx="86" cy="86" rx="15" ry="12"/></g><path d="M86 29v21m-8-6 8 8 8-8M86 94V74m-8 6 8-8 8 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="86" cy="63" r="7" fill="none" stroke="currentColor" stroke-dasharray="2 3"/><path d="m128 48-10 10-10-10m10 10v15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m101 62-6 0" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>',
  vegf:'<path d="M28 112V81q0-15 17-28l22-17M45 62 26 41M56 47 78 14M45 73 82 62M32 96 13 80M131 112V81q0-15-17-28L92 36M114 62l19-21M104 47 82 14M114 73 77 62M127 96l19-16" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" opacity=".17"/><path d="M28 112V81q0-15 17-28l22-17M45 62 26 41M56 47 78 14M45 73 82 62M131 112V81q0-15-17-28L92 36M114 62l19-21M104 47 82 14M114 73 77 62" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="155" cy="39" r="7" fill="currentColor" opacity=".2"/><circle cx="158" cy="63" r="4" fill="currentColor" opacity=".4"/>',
  glp1:'<path d="M10 59h165M10 77h165" stroke="currentColor" stroke-width="1" opacity=".15"/><path d="M57 59V43q0-9 7-9t7 9v45q0 9 7 9t7-9V43q0-9 7-9t7 9v45q0 9 7 9t7-9V43q0-9 7-9t7 9v16" fill="none" stroke="currentColor" stroke-width="4" opacity=".6" stroke-linecap="round"/><path d="M63 19q10-15 22-5t19-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/><circle cx="144" cy="92" r="3" fill="currentColor" opacity=".4"/><circle cx="156" cy="104" r="2" fill="currentColor" opacity=".3"/><circle cx="133" cy="108" r="2" fill="currentColor" opacity=".3"/>'};
- return `<svg class="mini-graphic" viewBox="0 0 190 120" fill="none" aria-hidden="true">${common}${contents[id]||'<circle cx="94" cy="57" r="28" stroke="currentColor" opacity=".35"/><circle cx="94" cy="57" r="12" fill="currentColor" opacity=".15"/><path d="M25 85 70 65M117 42l40-20M118 73l38 28" stroke="currentColor" opacity=".5"/><circle cx="25" cy="85" r="7" fill="currentColor" opacity=".2"/><circle cx="157" cy="22" r="7" fill="currentColor" opacity=".2"/><circle cx="156" cy="101" r="7" fill="currentColor" opacity=".2"/>'}</svg>`;
+ if(contents[id])return `<svg class="mini-graphic" data-concept="${id}" viewBox="0 0 190 120" fill="none" aria-hidden="true">${common}${contents[id]}</svg>`;
+ const concept=TARGET_CONCEPTS[id];
+ if(!concept)return `<svg class="mini-graphic" data-concept="unassigned" viewBox="0 0 190 120" fill="none" aria-hidden="true">${common}<circle cx="95" cy="57" r="28" stroke="currentColor" opacity=".25"/></svg>`;
+ const [kind,label,description,detail='']=concept;
+ return `<svg class="mini-graphic" data-concept="${kind}" viewBox="0 0 190 120" fill="none" role="img" aria-label="${e(description)}"><title>${e(description)}（概念示意，非结构或定量模型）</title>${common}${conceptDrawing(kind,label,detail)}</svg>`;
 };
+
+// Compact visual concepts use the existing page biology as their scope. Shapes
+// indicate recognition, location or process, never atomic structure/stoichiometry.
+// Every published target is assigned explicitly, so unrelated proteins do not
+// silently inherit a receptor or signaling diagram from their category.
+const TARGET_CONCEPTS={
+ cdh6:['adhesionAntigen','CDH6','CDH6 黏附抗原的识别与细胞接触'],
+ sez6:['internalization','SEZ6','SEZ6 表面识别及内化运输'],
+ 'integrin-avb6':['integrin','αvβ6','整合素 αvβ6 与局部配体识别'],
+ steap1:['sixPassAntigen','STEAP1','STEAP1 六跨膜抗原的表面识别'],
+ tyk2:['intracellularKinase','TYK2','胞内 TYK2 的结合与信号调控'],
+ kit:['kinase','KIT','SCF 与 KIT 受体信号','SCF'],
+ il33:['cytokine','IL-33 / ST2','IL-33 与 ST2 受体复合物','2'],
+ il31:['cytokine','IL-31','IL-31 与 IL31RA／OSMR 受体复合物','2'],
+ dpp1:['lysosomalProtease','DPP1','DPP1 的细胞内蛋白加工'],
+ fxi:['coagulationCascade','FXI / FXIa','FXI 激活与下游凝血因子作用'],
+ apj:['gpcr','APJ','apelin／ELA 与 APJ 跨膜受体','peptide'],
+ c5ar1:['gpcr','C5aR1','补体片段 C5a 与髓系细胞跨膜受体','fragment'],
+ 'calcr-amy3':['gpcrAccessory','CALCR','CALCR 与 RAMP3 辅助蛋白','RAMP3'],
+ crhr:['gpcrPair','CRHR1 / 2','CRH／UCN 与两个受体亚型','peptide'],
+ fcrn:['recycling','FcRn','FcRn 与 IgG 的内体回收','IgG'],
+ gpr75:['gpcr','GPR75','GPR75 的膜定位与功能研究','orphan'],
+ il13:['cytokine','IL-13','IL-13 与双链受体复合物','2'],
+ 'cd47-sirpa':['phagocytosis','CD47 / SIRPα','靶细胞与髓系细胞的识别界面'],
+ sstr5:['gpcr','SSTR5','生长抑素与 SSTR5 受体','ring'],
+ tie2:['kinase','Tie2','配体作用与 Tie2 受体组织','Ang'],
+ trop2:['internalization','TROP2','TROP2 表面识别与胞内运输'],
+ bcma:['immuneBridge','BCMA','BCMA 表面识别与免疫效应细胞接触'],
+ cd19:['immuneBridge','CD19','CD19 阳性细胞与免疫效应细胞接触'],
+ cd20:['tetraspan','CD20','CD20 多跨膜抗原的表面识别'],
+ cd38:['membraneEnzyme','CD38','CD38 膜表面酶与底物作用'],
+ cldn182:['junction','CLDN18.2','CLDN18.2 多跨膜蛋白与细胞接触界面'],
+ egfr:['kinase','EGFR','EGFR 受体配对及胞内信号','EGF'],
+ her2:['kinase','HER2','HER2 的受体伙伴与胞内作用','partner'],
+ il10:['cytokine','IL-10','IL-10 配体与受体信号','dimer'],
+ tnf:['trimer','TNF-α','TNF 配体与受体聚集'],
+ ccr4:['gpcr','CCR4','趋化因子识别与 CCR4 膜受体','fragment'],
+ cgrp:['gpcrAccessory','CGRP','CGRP 受体与 RAMP1 辅助蛋白','RAMP1'],
+ drd2:['gpcr','DRD2','多巴胺与 DRD2 跨膜受体','small'],
+ gcgr:['gpcr','GCGR','胰高血糖素与 GCGR 受体','peptide'],
+ gipr:['gpcr','GIPR','GIP 配体与 GIPR 受体','peptide'],
+ gprc5d:['gpcrAntigen','GPRC5D','GPRC5D 膜抗原的表面识别'],
+ sstr2:['gpcr','SSTR2','生长抑素与 SSTR2 受体','ring'],
+ b7h4:['antigen','B7-H4','B7-H4 膜抗原的表面识别','2'],
+ b7h6:['cellContact','B7-H6 / NKp30','靶细胞 B7-H6 与 NK 受体识别','activate'],
+ 'btla-hvem':['cellContact','BTLA / HVEM','BTLA 与 HVEM 的细胞接触界面','inhibit'],
+ cd137:['costimulation','4-1BB','CD137 受体聚集与共刺激'],
+ cd27:['costimulation','CD27 / CD70','CD27 与 CD70 介导的细胞接触'],
+ cd28:['costimulation','CD28','CD28 与 CD80／CD86 的共刺激界面'],
+ cd3:['tcr','CD3','TCR／CD3 复合体与 T 细胞激活'],
+ cd40:['costimulation','CD40 / CD40L','CD40 与 CD40L 介导的细胞接触'],
+ ctla4:['checkpointRecycle','CTLA-4','CTLA-4 细胞接触与膜运输'],
+ gitr:['costimulation','GITR','GITR 受体聚集与共刺激'],
+ icos:['cellContact','ICOS / ICOSL','ICOS 与 ICOSL 的共刺激界面','activate'],
+ lag3:['cellContact','LAG-3','LAG-3 的细胞接触与免疫调节','inhibit'],
+ lilrb1:['phagocytosis','LILRB1','髓系 LILRB1 与靶细胞识别界面'],
+ lilrb2:['myeloid','LILRB2','髓系细胞表面 LILRB2 与免疫调节'],
+ lilrb4:['myeloid','LILRB4','单核样细胞表面 LILRB4 识别'],
+ ox40:['costimulation','OX40','活化 T 细胞 OX40 的受体聚集'],
+ pdl1:['cellContact','PD-L1 / PD-1','PD-L1 与 PD-1 的抑制性接触','inhibit'],
+ pdl2:['cellContact','PD-L2 / PD-1','PD-L2 与 PD-1 的识别界面','inhibit'],
+ siglec7:['glycoReceptor','Siglec-7','Siglec-7 与唾液酸化糖链的识别'],
+ siglec9:['glycoReceptor','Siglec-9','Siglec-9 与唾液酸化糖链的识别'],
+ tigit:['balance','TIGIT','TIGIT 相关受体竞争与免疫平衡'],
+ tim3:['cellContact','TIM-3','TIM-3 的情境相关免疫识别','context'],
+ 'tmigd2-hhla2':['balance','HHLA2','HHLA2 相关受体的免疫调节分流'],
+ vista:['cellContact','VISTA','VISTA 与局部环境相关的免疫界面','pH'],
+ 'gdf15-gfral':['receptorComplex','GDF15','GDF15 与 GFRAL／RET 受体复合体','RET'],
+ il4ra:['cytokine','IL-4Rα','IL-4Rα 参与的共享受体复合物','2'],
+ 'integrin-a4':['integrin','α4','整合素 α4 亚基与细胞黏附界面'],
+ 'integrin-a4b7':['integrin','α4β7','整合素 α4β7 与组织黏附界面'],
+ 'fixa-fx':['coagulationBridge','FIXa / FX','凝血因子的桥接与空间靠近'],
+ thrombin:['protease','Thrombin','凝血酶活性位点与纤维蛋白相关作用'],
+ abeta:['amyloid','Aβ','Aβ 从可溶性形式到聚集纤维'],
+ c5:['complement','C5','补体 C5 裂解与分支作用'],
+ ige:['ige','IgE','IgE 与细胞受体及抗原交联'],
+ lpa:['lipoprotein','Lp(a)','脂蛋白颗粒与连接的 apo(a) 结构','apoa'],
+ pcsk9:['ldlr','PCSK9','PCSK9、LDL 受体与细胞内运输'],
+ sost:['bone','SOST','骨组织与 SOST 相关信号调节'],
+ ar:['nuclear','AR','配体与核内 AR 转录调控'],
+ 'ikzf1-3':['degradation','IKZF1 / 3','IKZF 蛋白的泛素标记与蛋白酶体降解'],
+ actrii:['receptorComplex','ActRII','TGF-β 家族配体与 I／II 型受体','SMAD'],
+ her3:['kinase','HER3','HER3 与受体伙伴的复合关系','partner'],
+ insr:['insulin','INSR','胰岛素与预组装受体的构象作用'],
+ met:['kinase','MET','HGF 与 MET 受体的信号联系','HGF'],
+ 'calcium-channels':['channel','CaV','电压门控钙通道与离子通量','Ca²⁺'],
+ baff:['trimer','BAFF','BAFF 配体与受体组织'],
+ 'il12-il23':['sharedSubunit','IL-12 / IL-23','IL-12 与 IL-23 的共享亚基与不同组合'],
+ il15:['transPresentation','IL-15','IL-15 的跨细胞呈递与受体识别'],
+ il17:['cytokine','IL-17A','IL-17A 与受体复合物','dimer'],
+ il1:['cytokine','IL-1','IL-1 配体与信号受体组装','2'],
+ il2:['cytokine','IL-2','IL-2 与多链受体组装','3'],
+ il5:['cytokine','IL-5','IL-5 配体与受体复合物','dimer'],
+ il6:['cytokine','IL-6','IL-6 与受体及 gp130 组装','3'],
+ rankl:['trimer','RANKL','RANKL 配体与受体组织'],
+ tl1a:['trimer','TL1A','TL1A 配体与 DR3 受体组织'],
+ b7h3:['antigen','B7-H3','B7-H3 膜抗原的表面识别','4'],
+ cd22:['glycoReceptor','CD22','CD22 膜受体与糖链相关识别'],
+ cd30:['antigen','CD30','CD30 膜表面抗原识别','3'],
+ cd33:['glycoReceptor','CD33','CD33 膜抗原与糖链相关识别'],
+ cd79b:['bcr','CD79b','BCR 与 CD79 相关信号复合体'],
+ dll3:['antigen','DLL3','DLL3 膜表面识别','3'],
+ folr1:['gpiAntigen','FRα','FRα 的膜表面锚定与识别'],
+ gd2:['glycolipid','GD2','GD2 糖链与膜脂锚定'],
+ gp100:['peptideMhc','gp100 / HLA','HLA 呈递的 gp100 肽与 TCR 识别'],
+ msln:['gpiAntigen','MSLN','Mesothelin 的膜表面锚定与识别'],
+ muc1:['mucin','MUC1','MUC1 伸展糖链与膜表面抗原'],
+ nectin4:['adhesionAntigen','Nectin-4','Nectin-4 的细胞黏附与抗原识别'],
+ psma:['membraneEnzyme','PSMA','PSMA 膜表面酶的识别与作用位点'],
+ slamf7:['homotypic','SLAMF7','SLAMF7 的同源细胞接触'],
+ tf:['tissueFactor','TF','组织因子与膜表面凝血复合关系'],
+ btk:['intracellularKinase','BTK','胞内 BTK 激酶与信号传递'],
+ kras:['smallGtpase','KRAS','膜相关 KRAS 的核苷酸状态切换'],
+ top2:['dnaEnzyme','TOP2','DNA 双链与拓扑异构酶作用'],
+ wrn:['helicase','WRN','WRN 与 DNA 解旋和复制叉'],
+ tslp:['cytokine','TSLP','TSLP 与 TSLPR／IL-7Rα 受体组装','2'],
+ fgf21:['receptorComplex','FGF21','FGF21 与 β-Klotho／FGFR 复合体','β-Klotho'],
+ thrb:['nuclear','THRβ','THRβ 配体与核内转录调控'],
+ nav18:['channel','NaV1.8','电压门控 NaV1.8 与钠离子通量','Na⁺'],
+ ttr:['tetramer','TTR','TTR 四聚体与解离、聚集路径'],
+ apoc3:['lipoprotein','ApoC-III','脂蛋白表面的 ApoC-III 与脂质代谢','apoc3'],
+ angptl3:['lipaseRegulator','ANGPTL3','ANGPTL3 与脂肪酶相关调节'],
+ inhbe:['hepatokine','Activin E','肝源 Activin E 与受体相关组织通信'],
+ alk7:['receptorComplex','ALK7','ALK7 与 II 型受体及 SMAD 信号','SMAD'],
+ cldn6:['junction','CLDN6','CLDN6 多跨膜抗原与细胞接触界面']
+};
+
+function conceptDrawing(kind,label,detail){
+ const p=(d,opacity=.62,width=2)=>`<path d="${d}" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`;
+ const circle=(x,y,r,fill=.12,stroke=.45)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" fill-opacity="${fill}" stroke="currentColor" stroke-opacity="${stroke}" stroke-width="1.5"/>`;
+ const ellipse=(x,y,rx,ry,fill=.12)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="currentColor" fill-opacity="${fill}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>`;
+ const text=(x,y,value,size=8,opacity=.8)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${size}" font-weight="600" fill="currentColor" opacity="${opacity}">${e(value)}</text>`;
+ const membrane=(y=63)=>p(`M19 ${y}H171M19 ${y+8}H171`,.16,1.3);
+ const arrow=(x,y,vertical=false)=>p(vertical?`M${x} ${y}v15m-4-4 4 4 4-4`:`M${x} ${y}h17m-4-4 4 4-4 4`,.4,1.5);
+ const antibody=(x,y,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${p('M-12-13-6-7 0-1 6-7 12-13M0-1V12M-12-7-6-1M12-7 6-1',.72,2.6)}</g>`;
+ const glycan=(x,y)=>p(`M${x} ${y}v-11l-8-8m8 8 8-8`,.5,1.5)+circle(x-8,y-19,3,.3)+`<path d="m${x+8} ${y-23} 4 4-4 4-4-4Z" fill="currentColor" fill-opacity=".35"/>`;
+ const receptor=(x,y=59,domains=2)=>p(`M${x} ${y+20}V${y-8}`, .68,3)+Array.from({length:domains},(_,i)=>ellipse(x,y-13-i*12,5.5,7,.12)).join('');
+ const paired=()=>membrane()+receptor(78)+receptor(112)+p('M78 80 87 88M112 80l-9 8',.42)+circle(95,94,4,.25);
+ const dna=(x=93,y=87,w=45)=>p(`M${x-w/2} ${y-7}q${w/4} 16 ${w/2} 0t${w/2} 0M${x-w/2} ${y+7}q${w/4}-16 ${w/2} 0t${w/2} 0`,.4,1.6)+[0,1,2,3,4].map(i=>p(`M${x-w/2+i*w/4} ${y-5}v10`,.22,1)).join('');
+ const gpcr=(shift=0,compact=false)=>`<g transform="translate(${shift} 0)">${p('M51 65V52q0-8 6-8t6 8v23q0 8 6 8t6-8V52q0-8 6-8t6 8v23q0 8 6 8t6-8V52q0-8 6-8t6 8v23q0 8 6 8t6-8V52q0-8 6-8t6 8v13',.66,compact?2.4:3)}${compact?'':circle(96,96,5,.2)+circle(111,99,3,.15)+circle(120,96,2,.2)}</g>`;
+ const peptide=(x=87,y=24)=>p(`M${x-18} ${y+2}q7-13 16-3t18-4`,.68,3)+[0,1,2].map(i=>circle(x-12+i*12,y-2,2,.3,0)).join('');
+ const contact=()=>p('M25 29q70-18 140 0M25 36q70-18 140 0M25 88q70 18 140 0M25 95q70 18 140 0',.18,1.3);
+ const surface=domains=>membrane(78)+receptor(87,76,domains)+antibody(120,28,.9)+p('M110 38 98 44',.28,1.2);
+ const name=text(95,115,label,label.length>13?7:8);
+ let drawing='';
+ switch(kind){
+  case 'gpcr':
+  case 'gpcrAccessory':
+  case 'gpcrPair':
+  case 'gpcrAntigen':{
+   drawing=membrane(58)+gpcr(kind==='gpcrAccessory'?-9:0);
+   if(kind==='gpcrAntigen')drawing+=antibody(96,23,.8);
+   else if(detail==='small')drawing+=circle(81,23,5,.3)+p('M85 19l8-4 6 6-3 7',.55,1.6);
+   else if(detail==='ring')drawing+=ellipse(86,22,13,7,.2)+p('M73 21q11-12 25-1',.4,2);
+   else if(detail==='fragment')drawing+=p('M72 27 78 15 89 19 99 14 105 25 92 30Z',.6,2);
+   else if(detail==='orphan')drawing+=circle(87,23,11,0,.2)+text(87,27,'?',11,.5);
+   else drawing+=peptide();
+   if(kind==='gpcrAccessory')drawing+=p('M139 81V40',.62,3)+ellipse(139,33,7,13,.16)+text(148,97,detail,6.5);
+   if(kind==='gpcrPair')drawing+=`<g transform="translate(113 12) scale(.42)">${gpcr(0,true)}</g>`+text(157,71,'1 / 2',7,.5);
+   break;
+  }
+  case 'cytokine':{
+   drawing=membrane(66)+receptor(76,65)+receptor(114,65)+p('M76 85h9m29 0h-9',.4)+arrow(95,83,true);
+   drawing+=detail==='dimer'?ellipse(88,23,10,7,.22)+ellipse(102,23,10,7,.22):ellipse(95,24,16,10,.22);
+   if(detail==='3')drawing+=receptor(95,65,1);
+   drawing+=p('M85 33 79 39M105 33l6 6',.28,1.2);
+   break;
+  }
+  case 'trimer':
+   drawing=membrane(68)+[66,95,124].map(x=>receptor(x,67,2)).join('')+circle(86,24,9,.2)+circle(104,24,9,.2)+circle(95,36,9,.2)+p('M66 87q29 14 58 0',.3)+circle(95,98,3,.3);
+   break;
+  case 'sharedSubunit':
+   drawing=ellipse(48,41,16,12,.25)+ellipse(73,41,16,12,.1)+ellipse(117,41,16,12,.25)+ellipse(142,41,16,12,.1)+p('M48 61v13h94V61',.28,1.4)+text(48,44,'p40',7)+text(73,44,'p35',7)+text(117,44,'p40',7)+text(142,44,'p19',7)+text(60,92,'IL-12',9)+text(130,92,'IL-23',9);
+   break;
+  case 'transPresentation':
+   drawing=contact()+p('M59 31v21m0-7h17M118 92V62m13 29V62',.6,3)+ellipse(83,50,11,9,.25)+ellipse(112,55,5,8)+ellipse(133,55,5,8)+p('M95 51h7',.3)+arrow(124,75,true);
+   break;
+  case 'kinase':
+   drawing=paired()+ellipse(78,82,7,9,.18)+ellipse(112,82,7,9,.18)+[64,126].map(x=>circle(x,83,3,.35)).join('');
+   if(detail==='partner')drawing+=p('M79 28q17-13 34 0',.3,1.4)+circle(96,19,3,.12);
+   else drawing+=peptide(95,20)+text(149,31,detail,7,.55);
+   break;
+  case 'insulin':
+   drawing=membrane()+p('M61 82V39q0-12 15-12h38q15 0 15 12v43M76 27v33m38-33v33M76 60h38',.63,3)+ellipse(95,23,10,6,.3)+ellipse(61,85,8,10,.15)+ellipse(129,85,8,10,.15)+p('M73 90q22 14 44 0',.3);
+   break;
+  case 'receptorComplex':
+   drawing=membrane(65)+receptor(76,64,2)+receptor(112,64,3)+ellipse(90,20,14,8,.25)+p('M76 84l9 8m27-8-9 8',.4)+circle(95,96,5,.22)+text(146,89,detail,6.5,.6);
+   break;
+  case 'channel':
+   drawing=membrane(57)+[55,75,107,127].map(x=>`<rect x="${x}" y="36" width="13" height="49" rx="6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".55" stroke-width="1.8"/>`).join('')+circle(98,17,3,.25)+circle(98,31,3,.25)+circle(98,91,3,.25)+arrow(98,52,true)+text(157,34,detail,9,.6);
+   break;
+  case 'hepatokine':
+   drawing=p('M21 42q3-17 25-18l24 7-4 26-32 7-13-9Z',.45,1.7)+p('M33 33v20m11-22v24m11-21v15',.15,1)+circle(82,45,5,.24)+circle(92,45,5,.24)+arrow(101,45)+`<g transform="translate(56 0)">${receptor(80,69,2)+receptor(108,69,2)}</g>`+p('M126 75h39M126 82h39',.15,1.2);
+   break;
+  case 'cellContact':
+  case 'checkpointRecycle':
+  case 'homotypic':{
+   drawing=contact()+p('M79 26v17m0 32v18',.6,3)+ellipse(79,48,7,10,.18)+ellipse(79,69,7,10,.18);
+   drawing+=kind==='homotypic'?p('M108 27v16m0 32v18',.55,3)+ellipse(108,48,7,10,.18)+ellipse(108,69,7,10,.18):p('M109 27v17m0 31v18',.55,3)+ellipse(109,49,8,9,.1)+ellipse(109,68,8,9,.1);
+   drawing+=p('M87 58h14',.3,1.4);
+   if(detail==='activate')drawing+=p('M139 64v12m-6-6h12',.6,2);
+   if(detail==='inhibit')drawing+=p('M134 70h12',.6,2);
+   if(detail==='pH')drawing+=text(142,65,'pH',10,.55);
+   if(kind==='checkpointRecycle')drawing+=p('M133 77a14 14 0 1 1-1 18m-4-6 4 6 5-4',.4,1.5);
+   break;
+  }
+  case 'costimulation':
+   drawing=contact()+[73,95,117].map(x=>p(`M${x} 93V72`,.6,2.5)+ellipse(x,64,5,8,.15)).join('')+circle(85,44,8,.25)+circle(105,44,8,.25)+circle(95,31,8,.25)+p('M73 83q22 15 44 0',.3)+p('M141 64v14m-7-7h14',.55,2);
+   break;
+  case 'tcr':
+   drawing=membrane(62)+p('M78 82V46m31 36V46',.6,3)+ellipse(79,37,7,12,.15)+ellipse(108,37,7,12,.15)+[64,123].map(x=>p(`M${x} 77V50`,.5,2)+ellipse(x,47,4,7,.2)).join('')+p('M85 26h17M64 83l7 7m52-7-7 7',.4,1.5)+circle(94,96,5,.25);
+   break;
+  case 'balance':
+   drawing=contact()+ellipse(95,39,12,8,.23)+receptor(67,83,1)+receptor(123,83,1)+p('M88 47 70 60M102 47l18 13',.3,1.4)+p('M48 81h10M139 77v10m-5-5h10',.6,1.8);
+   break;
+  case 'myeloid':
+   drawing=p('M37 50q2-29 33-29h46q34 6 35 37t-36 40H70q-38-3-33-48Z',.28,1.8)+p('M65 54q7-12 19-1t8 20q-6 11-17-1t-10-18Z',.35,1.5)+receptor(127,46,2)+circle(107,76,4,.15)+circle(120,83,3,.15);
+   break;
+  case 'phagocytosis':
+   drawing=p('M116 23q45 2 43 41t-49 33q-30-6-39-23m43-39q-25 1-33 18',.4,2.2)+circle(64,56,24,.08,.4)+ellipse(64,57,8,11,.15)+p('M86 54h22m-6-6v12',.55,1.8)+p('M124 55q-9 5-2 14t16-2',.3,1.4);
+   break;
+  case 'glycoReceptor':
+   drawing=membrane(78)+receptor(85,77,3)+glycan(117,51)+glycan(144,53)+p('M93 38 105 34',.3,1.4);
+   break;
+  case 'integrin':
+   drawing=membrane(79)+p('M78 93V69L65 50l13-14m32 57V66L96 46l8-12',.66,3)+ellipse(89,28,15,9,.18)+p('M30 17h130M30 11h130',.18,1.3)+p('M89 18v-6',.6,3)+p('M54 98h70',.16,1);
+   break;
+  case 'antigen':drawing=surface(Number(detail)||2);break;
+  case 'gpiAntigen':
+   drawing=membrane(77)+ellipse(88,42,13,18,.15)+p('M88 60v10m-5 3 5-3 5 3m-5 0v10',.55,2)+antibody(128,26,.8)+p('M117 36 102 42',.3,1.2);
+   break;
+  case 'internalization':
+   drawing=surface(2)+p('M54 82q9 21 30 17m-4-4 4 4-5 2',.32,1.4)+circle(121,93,12,.05,.3)+circle(121,93,4,.25)+p('M120 82v-4',.3,2);
+   break;
+  case 'immuneBridge':
+   drawing=p('M24 82q-8-41 25-54m85 0q32 16 28 54',.22,2)+p('M59 77V54m72 23V54',.6,3)+ellipse(59,44,7,12,.15)+ellipse(131,44,7,12,.15)+p('M69 44h10m32 0h10',.3,1.3)+antibody(95,42,1)+circle(45,82,9,.1)+circle(144,82,9,.1);
+   break;
+  case 'sixPassAntigen':
+   drawing=membrane(62)+p('M55 75V49q0-9 6-9t6 9v25q0 9 6 9t6-9V49q0-9 6-9t6 9v25q0 9 6 9t6-9V49q0-9 6-9t6 9v26',.62,3)+antibody(91,22,.8);
+   break;
+  case 'lysosomalProtease':
+   drawing=circle(90,57,37,.03,.3)+p('M84 36a19 19 0 1 0 14 25l-14-9V36Z',.55,2)+[120,131,142,153].map(x=>circle(x,42,3,.2)).join('')+p('M122 53h19m-4-4 4 4-4 4',.35,1.4)+circle(148,69,3,.2)+circle(157,69,3,.2);
+   break;
+  case 'coagulationCascade':
+   drawing=ellipse(42,48,16,22,.12)+text(42,51,'XI',9)+arrow(67,48)+ellipse(109,48,16,22,.2)+text(109,51,'XIa',9)+p('M131 54h16m-4-4 4 4-4 4',.35,1.4)+circle(154,81,10,.1,.4)+text(154,84,'IX',8)+p('M112 78q9 15 26 12m-4-4 4 4-5 2',.3,1.3);
+   break;
+  case 'tetraspan':
+   drawing=membrane(62)+p('M67 75V49q0-10 8-10t8 10v24q0 10 8 10t8-10V49q0-10 8-10t8 10v26',.62,3)+antibody(93,23,.8)+circle(142,88,4,.2);
+   break;
+  case 'junction':
+   drawing=p('M24 37h142M24 45h142M24 79h142M24 87h142',.16,1.3)+p('M55 30v20q0 8 6 8t6-8V29m16 1v20q0 8 6 8t6-8V29M72 94V74q0-8 6-8t6 8v20m16 0V74q0-8 6-8t6 8v20',.6,2.7)+p('M61 58 78 66m11-8 17 8',.4,1.5)+antibody(138,22,.7);
+   break;
+  case 'bcr':
+   drawing=membrane(70)+antibody(95,37,1.35)+p('M79 83V58m32 25V58',.55,3)+ellipse(79,55,5,7,.16)+ellipse(111,55,5,7,.16)+p('M79 85l8 9m24-9-8 9',.4)+circle(95,99,3,.3);
+   break;
+  case 'glycolipid':
+   drawing=membrane(77)+[63,94,125].map(x=>p(`M${x-3} 84V70m6 14V70m-3 0V57`,.5,2)+glycan(x,57)+circle(x,24,4,.2)).join('');
+   break;
+  case 'mucin':
+   drawing=membrane(82)+p('M91 91V23',.6,3)+[32,46,60,74].map((y,i)=>glycan(91+(i%2?10:-10),y+7)+p(`M91 ${y}h${i%2?10:-10}`, .4,1.4)).join('')+antibody(139,32,.8);
+   break;
+  case 'peptideMhc':
+   drawing=membrane(80)+p('M87 90V66m-22-22q22 31 44 0M66 43q20 14 43 0',.62,3)+p('M75 44q12-11 26 0',.7,3)+ellipse(116,61,5,9,.14)+p('M80 16 86 28m20-12-6 12',.6,3)+text(95,10,'TCR',7,.55);
+   break;
+  case 'adhesionAntigen':
+   drawing=contact()+p('M76 29v16m36 31v16',.6,3)+[44,55].map(y=>ellipse(76,y,6,8,.15)).join('')+[66,77].map(y=>ellipse(112,y,6,8,.15)).join('')+p('M82 56 106 66',.45,2)+antibody(145,43,.7);
+   break;
+  case 'membraneEnzyme':
+   drawing=membrane(78)+p('M88 91V67',.6,3)+p('M101 31a22 22 0 1 0 9 18l-16-1 7-17Z',.56,2)+circle(117,32,5,.3)+arrow(132,54)+circle(154,54,3,.2)+circle(164,49,2,.2);
+   break;
+  case 'tissueFactor':
+   drawing=membrane(76)+receptor(75,75,2)+ellipse(102,38,11,16,.18)+p('M82 42h8',.4)+arrow(125,48)+circle(153,48,8,.16)+text(153,51,'X',8,.65)+p('M110 61 122 72',.3);
+   break;
+  case 'recycling':
+   drawing=membrane(25)+circle(94,71,27,.03,.28)+p('M68 67q5-17 19-20m-4-4 4 4-5 3M116 79q-2 17-16 20m4 4-4-4 5-2',.45,1.6)+antibody(96,63,.75)+p('M96 83v10',.6,2.5)+text(37,73,'pH',8,.5)+antibody(137,16,.65)+arrow(137,40,true);
+   break;
+  case 'ldlr':
+   drawing=membrane(63)+p('M86 84V48l-9-10',.6,3)+[29,38,47].map(y=>circle(74,y,4,.17)).join('')+circle(54,26,13,.08,.4)+circle(109,36,8,.25)+p('M124 47q23 13 9 37m-3-5 3 5 5-2',.36,1.5)+circle(129,94,11,.07,.3)+p('m124 89 10 10m-9 0 9-10',.3,1.5);
+   break;
+  case 'lipoprotein':{
+   drawing=circle(80,57,31,.06,.35)+circle(80,57,22,.05,.15)+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>circle(80+Math.cos(i*Math.PI/6)*31,57+Math.sin(i*Math.PI/6)*31,2.8,.23,0)).join('');
+   drawing+=[[-10,-7],[7,-10],[-4,10],[12,7]].map(([x,y])=>p(`M${80+x} ${57+y}h7`,.2,2)).join('');
+   if(detail==='apoa')drawing+=p('M106 44q17-32 32-17t-3 20 2 19-12 20',.6,3)+[25,40,55,70,85].map(y=>ellipse(137,y,7,5,.1)).join('')+p('M111 51h16',.35,1.5);
+   else drawing+=ellipse(112,52,6,10,.36)+text(148,48,'III',11,.6)+p('M122 57h20m-5 8v13',.35,1.5);
+   break;
+  }
+  case 'lipaseRegulator':
+   drawing=ellipse(59,30,21,9,.15)+p('M42 36 52 48m24-12-8 12',.4)+p('M110 49a22 22 0 1 0 13 12l-17-2 4-10Z',.5,2)+p('M75 49h15m-2-5v10',.55,1.6)+circle(145,36,11,.1,.3)+circle(160,77,4,.2)+circle(145,83,3,.2);
+   break;
+  case 'complement':
+   drawing=ellipse(58,57,22,26,.12)+p('M54 30q14 26 0 54',.35,1.5)+arrow(87,56)+circle(134,31,9,.23)+p('M109 52 126 37M109 62l17 16',.35,1.5)+p('M128 88a21 21 0 0 1 38 0m-34 0a17 17 0 0 1 30 0',.5,3)+text(150,105,'C5a / C5b',7,.65);
+   break;
+  case 'ige':
+   drawing=membrane(80)+[72,119].map(x=>p(`M${x} 89V70`,.55,3)+antibody(x,53,.8)).join('')+ellipse(95,28,18,8,.25)+p('M82 32v9m25-9v9',.4,1.5)+[62,86,109,132].map(x=>circle(x,99,2,.2)).join('');
+   break;
+  case 'coagulationBridge':
+   drawing=ellipse(55,49,15,19,.16)+ellipse(135,49,15,19,.16)+antibody(95,48,1.4)+p('M68 42h9m36 0h9',.3,1.5)+text(55,52,'IXa',9)+text(135,52,'X',9)+p('M45 84h99',.18,1.2)+arrow(85,84)+circle(154,84,5,.2);
+   break;
+  case 'protease':
+   drawing=p('M82 26a29 29 0 1 0 8 40L69 54l13-28Z',.55,2)+`<path d="m91 39 7 7-7 7-7-7Z" fill="currentColor" fill-opacity=".3"/>`+p('M113 72l14-12 15 12 15-12m-44 24 14-12 15 12 15-12m-30-12v36m15-24v24',.3,1.5);
+   break;
+  case 'bone':
+   drawing=p('M30 28q-13-10-15 1t11 14l17 29q-5 16 7 16t10-14L43 44q9-16-2-19t-11 3Z',.4,1.8)+ellipse(102,40,16,10,.2)+p('M121 40h15m-1-6v12',.6,1.8)+p('M137 88V61q0-12 11-12m10 39V61q0-12-10-12',.5,2.5)+text(107,77,'Wnt',9,.6);
+   break;
+  case 'nuclear':
+   drawing=circle(112,61,37,.03,.28)+ellipse(107,52,11,15,.2)+ellipse(123,52,8,12,.1)+dna(113,84,44)+circle(39,39,6,.25)+arrow(51,39)+p('M89 45h9',.3,1.4);
+   break;
+  case 'degradation':
+   drawing=ellipse(48,54,14,21,.14)+[0,1,2].map(i=>circle(51+i*10,28-i*3,4,.2)).join('')+arrow(73,55)+p('M113 32h27q12 24 0 48h-27q-12-24 0-48Z',.5,2)+[40,49,58,67,76].map(y=>p(`M111 ${y}h31`,.2,1.3)).join('')+p('M151 54l9 3 4-5m-11 16 7 4',.45,2);
+   break;
+  case 'intracellularKinase':
+   drawing=membrane(21)+p('M74 59a24 24 0 1 0 20-25l-3 20-17 5Z',.5,2)+circle(91,45,5,.25)+[120,132,144].map(x=>circle(x,64,3,.2)).join('')+arrow(116,84)+circle(150,84,6,.18)+text(39,42,'ATP',7,.5);
+   break;
+  case 'smallGtpase':
+   drawing=membrane(26)+p('M94 30v13',.55,3)+ellipse(94,61,20,17,.16)+text(94,64,'KRAS',8)+p('M56 51q-14 14-1 28m-5-1 5 1 2-5M135 80q14-15-1-30m5 1-5-1-1 5',.4,1.5)+text(45,44,'GTP',7,.6)+text(148,95,'GDP',7,.6);
+   break;
+  case 'dnaEnzyme':
+   drawing=dna(95,35,125)+dna(95,86,125)+ellipse(95,60,19,25,.09)+p('M85 39v42m20-42v42',.4,3)+p('M88 60h14m-4-4 4 4-4 4',.5,1.5);
+   break;
+  case 'helicase':
+   drawing=p('M23 46h57l61-27M23 57h57l61 27M23 46l8 11m4-11 8 11m4-11 8 11m4-11 8 11',.4,1.6)+ellipse(91,50,17,23,.12)+ellipse(91,50,8,13,.02)+p('M119 41l26-12M119 61l26 12',.35,1.6)+arrow(121,99);
+   break;
+  case 'amyloid':
+   drawing=peptide(43,41)+circle(65,74,5,.2)+circle(77,67,5,.2)+circle(79,80,5,.2)+arrow(90,57)+[0,1,2,3,4].map(i=>p(`M126 ${33+i*11}l12 7 12-7 12 7`,.35+i*.06,2.3)).join('');
+   break;
+  case 'tetramer':
+   drawing=[[54,42],[74,42],[54,64],[74,64]].map(([x,y])=>ellipse(x,y,11,13,.16)).join('')+p('M49 42h30m-30 22h30M64 33v40',.2,1.2)+arrow(92,54)+ellipse(125,54,9,12,.16)+p('M140 54h14m-4-4 4 4-4 4',.3,1.3)+[35,47,59,71].map(y=>p(`M162 ${y}l9 6`,.45,2.3)).join('');
+   break;
+  default:throw Error('Missing concept drawing: '+kind);
+ }
+ return drawing+name;
+}
 function header(target){const favoriteView=location.hash==='#saved';return `<div class="shell"><button class="mobile-shade" data-action="menu-close" aria-label="关闭导航"></button><aside class="sidebar" aria-label="主导航"><a class="brand" href="#index"><span class="brand-mark">${icon('target',23)}</span><span><strong>Targets Hub</strong><small class="brand-subtitle">Target Biology &amp; Functional Assays</small></span></a><div class="nav-caption">EXPLORE</div><nav><a class="nav-item ${!target&&!favoriteView?'active':''}" href="#index">${icon('grid',17)}<span>靶点索引</span><span class="nav-count">${DB.targets.length}</span></a><a class="nav-item ${favoriteView?'active':''}" href="#saved">${icon('star',17)}<span>我的收藏</span><span class="nav-count" id="saved-count">${state.saved.length}</span></a><button class="nav-item" data-action="about">${icon('book',17)}<span>关于本库</span></button></nav><div class="sidebar-rule"></div><div class="nav-caption">TARGETS</div><nav class="target-nav" aria-label="全部靶点">${NAV_TARGETS.map(t=>`<a href="#target/${t.id}" class="target-mini ${target?.id===t.id?'selected':''}" ${target?.id===t.id?'aria-current="page"':''}><span class="dot" style="--tone:${tone(t)}"></span>${e(t.name)}<small style="margin-left:auto;font-size:9px">${t.symbol.split(' / ')[0]}</small></a>`).join('')}</nav><div class="sidebar-bottom"><b>从生物学到实验评价</b>机制 · 药物 · 检测 · 资料<br><span style="display:block;margin-top:13px;font-size:9px;letter-spacing:1px">BIOLOGY · ASSAYS · EVIDENCE</span></div></aside><div class="app-body"><header class="topbar"><button class="mobile-menu" data-action="menu" aria-label="打开导航" aria-expanded="false">${icon('menu',19)}</button><div class="breadcrumb"><a href="#index">Targets Hub</a>${target || favoriteView ? `<span>/</span><strong>${target ? e(target.name) : '我的收藏'}</strong>` : '<strong class="site-name">靶点汇</strong>'}</div><div class="top-actions"><button class="icon-btn" data-action="about" aria-label="查看数据说明">${icon('info',16)}</button></div></header><main id="main" class="main ${target?'detail-main':''}">`;}
 const directory=()=>`<details class="target-directory"><summary>浏览全部 ${DB.targets.length} 个靶点主题</summary><div>${DB.targets.map(t=>`<a href="#target/${t.id}">${e(t.name)}</a>`).join('')}</div></details>`;
 const shellEnd='</main></div></div>';

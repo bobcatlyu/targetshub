@@ -1,6 +1,6 @@
 {
   "date": "2026-11-20",
-  "totalTargets": 112,
+  "totalTargets": 122,
   "added": [
     "tslp",
     "fgf21",
@@ -18,7 +18,7 @@
   "newProducts": 20,
   "oldTargetsUnchanged": true,
   "checks": [
-    "All 113 static navigation lists are sorted and complete",
+    "All static navigation lists are sorted and complete",
     "Ten text mechanism maps without generated image assets",
     "All nine details precede evidence annotations",
     "Existing target and drug data unchanged",

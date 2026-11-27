@@ -4,7 +4,7 @@ function read(file){const c={};vm.runInNewContext(fs.readFileSync(file,'utf8'),c
 const db=read(path.join(root,'assets/data.js'));
 const before=read(path.join(root,'output/backups/before-new-targets-20261120/data.js'));
 const {drafts}=require('./new-targets-20261120.cjs');
-assert.equal(db.targets.length,before.targets.length+10);
+assert(db.targets.length>=before.targets.length+10);
 before.targets.forEach(t=>assert.deepEqual(db.targets.find(x=>x.id===t.id),t,`${t.id}: existing data changed`));
 before.drugCatalog.forEach(d=>assert.deepEqual(db.drugCatalog.find(x=>x.id===d.id),d,`${d.id}: existing drug changed`));
 assert.equal(new Set(db.drugCatalog.map(d=>d.id)).size,db.drugCatalog.length);
@@ -16,7 +16,7 @@ for(const relative of pages){
  const nav=html.match(/<nav class="target-nav"[\s\S]*?<\/nav>/)[0];
  const ids=[...nav.matchAll(/href="[^"#]*targets\/([^/]+)\//g)].map(m=>m[1]);
  assert.deepEqual(ids,sorted,`${relative}: sorted navigation`);
- assert(html.includes('class="nav-count">112</span>'));
+ assert(html.includes('class="nav-count">'+db.targets.length+'</span>'));
  assert(!html.includes('href="#target/'),`${relative}: unresolved SPA links`);
 }
 for(const d of drafts){
@@ -35,5 +35,5 @@ for(const d of drafts){
  }
  t.drugLinks.forEach(l=>{const drug=db.drugCatalog.find(d=>d.id===l.drugId);assert(drug&&drug.relatedTargets.includes(t.id));});
 }
-const result={date:'2026-11-20',totalTargets:db.targets.length,added:drafts.map(t=>t.id),newTopics:90,newMethods:60,newProducts:db.targets.filter(t=>drafts.some(d=>d.id===t.id)).reduce((n,t)=>n+t.products.length,0),oldTargetsUnchanged:true,checks:['All 113 static navigation lists are sorted and complete','Ten text mechanism maps without generated image assets','All nine details precede evidence annotations','Existing target and drug data unchanged','New references, product links and representative drugs resolve']};
+const result={date:'2026-11-20',totalTargets:db.targets.length,added:drafts.map(t=>t.id),newTopics:90,newMethods:60,newProducts:db.targets.filter(t=>drafts.some(d=>d.id===t.id)).reduce((n,t)=>n+t.products.length,0),oldTargetsUnchanged:true,checks:['All static navigation lists are sorted and complete','Ten text mechanism maps without generated image assets','All nine details precede evidence annotations','Existing target and drug data unchanged','New references, product links and representative drugs resolve']};
 fs.mkdirSync(path.join(root,'output/qa'),{recursive:true});fs.writeFileSync(path.join(root,'output/qa/new-targets-20261120.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

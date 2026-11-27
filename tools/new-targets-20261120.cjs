@@ -420,4 +420,4 @@ function buildTarget(d){
  return {target:t,drugs};
 }
 
-module.exports = {date,drafts,buildTarget};
+module.exports = {date,drafts,buildTarget,source,product,method,link,drug,map};
