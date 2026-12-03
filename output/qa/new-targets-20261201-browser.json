@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "baseUrl": "http://127.0.0.1:8137/",
+  "browser": "Codex in-app browser",
+  "viewport": {"width": 1280, "height": 720},
+  "pagesVisuallyReviewed": ["cxcr4", "p2x3", "nlrp3"],
+  "checks": {
+    "sharedHeroAndTypography": true,
+    "targetSpecificIllustrations": true,
+    "fourSectionNavigation": true,
+    "nineBiologyTopics": true,
+    "sixAssayTasks": true,
+    "expandAllAndCollapseAll": true,
+    "drugTableLayout": true,
+    "targetSearch": {"CXCR4": ["CXCR4"], "P2X3": ["P2X3"], "NLRP3": ["NLRP3"]},
+    "drugSearch": {"gefapixant": ["P2X3"], "MCC950": ["NLRP3"]},
+    "searchToTargetNavigation": true,
+    "consoleErrors": []
+  },
+  "mobileViewportTested": false,
+  "published": false
+}

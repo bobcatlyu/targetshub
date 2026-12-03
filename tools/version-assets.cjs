@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const root = path.resolve(__dirname, '..');
-const assets = ['app.js', 'data.js', 'style.css'];
+const assets = ['app.js', 'data.js', 'style.css', 'playbook.css', 'playbook.js'].filter(name => fs.existsSync(path.join(root, 'assets', name)));
 
 function versionAssets({check = false} = {}) {
   const versions = Object.fromEntries(assets.map(name => {
@@ -19,8 +19,8 @@ function versionAssets({check = false} = {}) {
   for (const relative of pages) {
     const file = path.join(root, relative);
     const html = fs.readFileSync(file, 'utf8');
-    const next = html.replace(/((?:src|href)="[^"?#]*assets\/)(app\.js|data\.js|style\.css)(?:\?[^"#]*)?(#[^"]*)?"/g,
-      (_match, prefix, name, fragment = '') => `${prefix}${name}?v=${versions[name]}${fragment}"`);
+    const next = html.replace(/((?:src|href)="[^"?#]*assets\/)(app\.js|data\.js|style\.css|playbook\.css|playbook\.js)(?:\?[^"#]*)?(#[^"]*)?"/g,
+      (_match, prefix, name, fragment = '') => versions[name] ? `${prefix}${name}?v=${versions[name]}${fragment}"` : _match);
     if (next !== html) {
       changed++;
       if (!check) fs.writeFileSync(file, next);

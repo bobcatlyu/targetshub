@@ -33,6 +33,7 @@ function page(target){
  const file=path.join(root,target?'targets/'+target.id+'/index.html':'index.html');
  const exists=fs.existsSync(file);
  const original=exists?fs.readFileSync(file,'utf8'):template;
+ if(target&&exists&&original.includes('data-playbook="v2"'))return;
  let head=original.slice(0,original.indexOf('<div id="app">'));
  if(!exists){
   const title=escape(target.name+' · Targets Hub'),description=escape(target.summary);

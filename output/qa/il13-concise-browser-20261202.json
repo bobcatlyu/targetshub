@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "target": "il13",
+  "browser": "Codex in-app browser",
+  "checks": {
+    "fourConciseTopics": true,
+    "narrowLayout": {"viewportWidth": 517, "documentWidth": 502, "bodyFont": "15px"},
+    "desktopLayout": {"viewportWidth": 1280, "documentWidth": 1265, "topicColumns": 2},
+    "citationNavigation": "#ref-il13-bio-20261103-airway",
+    "legacyAnchorNavigation": "#bio-topic-8 resolves to the tissue-effects topic",
+    "assayExpandAll": {"total": 5, "open": 5},
+    "consoleErrors": []
+  },
+  "published": false
+}

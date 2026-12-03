@@ -32,6 +32,9 @@ const graphic=id=>{
 // Every published target is assigned explicitly, so unrelated proteins do not
 // silently inherit a receptor or signaling diagram from their category.
 const TARGET_CONCEPTS={
+ cxcr4:['gpcr','CXCR4','CXCL12 识别与 CXCR4 膜受体','fragment'],
+ p2x3:['ligandChannel','P2X3','胞外 ATP 与 P2X3 配体门控离子通道'],
+ nlrp3:['inflammasome','NLRP3','胞内 NLRP3 与 ASC 相关复合物组装'],
  cdh6:['adhesionAntigen','CDH6','CDH6 黏附抗原的识别与细胞接触'],
  sez6:['internalization','SEZ6','SEZ6 表面识别及内化运输'],
  'integrin-avb6':['integrin','αvβ6','整合素 αvβ6 与局部配体识别'],
@@ -213,6 +216,12 @@ function conceptDrawing(kind,label,detail){
    break;
   case 'receptorComplex':
    drawing=membrane(65)+receptor(76,64,2)+receptor(112,64,3)+ellipse(90,20,14,8,.25)+p('M76 84l9 8m27-8-9 8',.4)+circle(95,96,5,.22)+text(146,89,detail,6.5,.6);
+   break;
+  case 'ligandChannel':
+   drawing=membrane(60)+[69,95,121].map(x=>ellipse(x,61,10,22,.14)).join('')+text(95,19,'ATP',9)+p('M95 24v10m-4-4 4 4 4-4',.45,1.5)+circle(95,42,3,.3)+arrow(95,76,true)+text(153,51,'Na⁺ / Ca²⁺',7,.6);
+   break;
+  case 'inflammasome':
+   drawing=ellipse(45,53,20,16,.12)+text(45,56,'NLRP3',7)+arrow(70,53)+[0,1,2,3,4,5].map(i=>{const angle=i*Math.PI/3;return circle(120+Math.cos(angle)*15,53+Math.sin(angle)*15,7,.16);}).join('')+circle(120,53,5,.28)+p('M136 55l15 9 8 11',.45,2)+circle(151,64,4,.2)+circle(159,75,4,.2)+text(120,23,'ASC',7)+text(148,96,'caspase-1',7,.6);
    break;
   case 'channel':
    drawing=membrane(57)+[55,75,107,127].map(x=>`<rect x="${x}" y="36" width="13" height="49" rx="6" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".55" stroke-width="1.8"/>`).join('')+circle(98,17,3,.25)+circle(98,31,3,.25)+circle(98,91,3,.25)+arrow(98,52,true)+text(157,34,detail,9,.6);
@@ -447,11 +456,11 @@ function biologyReadingTopics(t){
 }
 function biologyContent(t){
  if(!t.biologyExpanded)return `<div class="biology-copy">${t.biology.map(b=>`<h3>${e(b.title)}</h3><p>${e(b.text)}${refs(t,b.refs)}</p>`).join('')}</div><div class="mechanism"><div class="mechanism-header"><span>从分子事件到作用结果</span><small>概念示意 · 非实验数据</small></div><div class="flow">${t.flow.map(f=>`<div class="flow-step"><strong>${e(f.title)}</strong><small>${e(f.sub)}</small></div>`).join('')}</div></div>`;
- return `<div class="biology-expanded"><div class="bio-context"><p>${e(t.biologyIntro)}</p><small>生物学内容更新 ${e(t.biologyExpanded.date)} · 机制研究与一手来源整合</small></div>
- <nav class="bio-outline" aria-label="生物学小节导航"><a href="#target/${t.id}/bio-mechanism">机制总览</a>${t.biology.map((b,i)=>`<a href="#target/${t.id}/bio-topic-${i+1}"><span>${String(i+1).padStart(2,'0')}</span>${e(b.shortTitle||b.title.split('：')[0])}</a>`).join('')}</nav>
+ return `<div class="biology-expanded${t.biologyExpanded.layout==='concise'?' biology-concise':''}"><div class="bio-context"><p>${e(t.biologyIntro)}</p><small>生物学内容更新 ${e(t.biologyExpanded.date)} · 机制研究与一手来源整合</small></div>
+ <nav class="bio-outline" aria-label="生物学小节导航"><a href="#target/${t.id}/bio-mechanism">机制总览</a>${t.biology.map((b,i)=>`<a href="#target/${t.id}/${e(b.id||'bio-topic-'+(i+1))}"><span>${String(i+1).padStart(2,'0')}</span>${e(b.shortTitle||b.title.split('：')[0])}</a>`).join('')}</nav>
  ${biologyMechanismMap(t)}
  
- ${t.biologyReading?biologyReadingTopics(t):`<div class="bio-topics">${t.biology.map((b,i)=>`<article class="bio-topic" id="bio-topic-${i+1}"><header><span>${String(i+1).padStart(2,'0')}</span><h3>${e(b.title)}</h3></header>${(b.paragraphs||[{text:b.text,refs:b.refs}]).map(p=>`<p>${e(p.text)}${refs(t,p.refs||b.refs)}</p>`).join('')}</article>`).join('')}</div>`}
+ ${t.biologyReading?biologyReadingTopics(t):`<div class="bio-topics">${t.biology.map((b,i)=>`<article class="bio-topic" id="${e(b.id||'bio-topic-'+(i+1))}">${(b.anchors||[]).map(id=>`<span class="bio-anchor-alias" id="${e(id)}" aria-hidden="true"></span>`).join('')}<header><span>${String(i+1).padStart(2,'0')}</span><h3>${e(b.title)}</h3></header><div class="bio-topic-body">${(b.paragraphs||[{text:b.text,refs:b.refs}]).map(p=>`<p>${e(p.text)}${refs(t,p.refs||b.refs)}</p>`).join('')}</div></article>`).join('')}</div>`}
  <div class="bio-reading-bridge"><strong>继续阅读实验评价</strong><p>${e(t.biologyBridge)}</p><a href="#target/${t.id}/assays">查看对应的实验问题与读数 ${icon('arrow',12)}</a></div></div>`;
 }
 function resourceSection(t){

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "totalTargets": 125,
+  "added": [
+    "cxcr4",
+    "p2x3",
+    "nlrp3"
+  ],
+  "newTopics": 27,
+  "newMethods": 18,
+  "newProducts": 7,
+  "newSources": 28,
+  "newDrugAssociations": 5,
+  "oldTargetsUnchanged": true,
+  "oldDrugsUnchanged": true,
+  "localLinksChecked": 27671,
+  "staticDynamicParity": true,
+  "existingTaxonomiesPreserved": true
+}

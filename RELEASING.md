@@ -1,5 +1,9 @@
 # 发布更新
 
+2026-12-02 起，biology 按靶点内容确定主题数量，不再固定九个小节。IL-13 简洁版由 `node tools/rewrite-il13-biology.cjs` 更新数据，再运行 `node tools/render-site.cjs` 同步首页与静态页。`biologyExpanded.layout: 'concise'` 使用简洁主题卡片；文献背景留在来源说明中，旧生物学锚点通过别名保留。此前固定九节的历史批次检查不适用于该版 IL-13；验证应使用实际主题数量。
+
+2026-12-01 新增 CXCR4、P2X3、NLRP3。可编辑内容在 `tools/new-targets-20261201.cjs`；依次运行 `node tools/add-targets-20261201.cjs`、`node tools/render-site.cjs`、`node tools/verify-new-targets-20261201.cjs`。保持四部分正文、九个生物学主题、六项实验任务与方法关联资源；该批校验比较新增前的 122 项数据，并检查全站导航、锚点、资源版本及概念插图覆盖。
+
 第 11～20 项的内容在 `tools/new-targets-11-20.cjs`。更新这批内容后依次运行 `node tools/add-targets-11-20.cjs`、`node tools/render-site.cjs`、`node tools/verify-targets-11-20.cjs`。该批校验同时检查原有 112 项数据保留、全站导航及本地锚点。
 
 网站 HTML 是静态文件，打开后会由 `assets/app.js` 和 `assets/data.js` 重新渲染。线上资源可能仍在浏览器或 CDN 缓存中，因此每次发布前需要同步资源版本号。

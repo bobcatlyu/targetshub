@@ -1,10 +1,10 @@
 {
-  "pages": 112,
-  "biologyTopics": 1008,
-  "products": 151,
-  "associations": 197,
-  "unmatchedMethods": 446,
-  "sourceRecords": 2156,
+  "pages": 125,
+  "biologyTopics": 1125,
+  "products": 172,
+  "associations": 236,
+  "unmatchedMethods": 487,
+  "sourceRecords": 2225,
   "checks": [
     "Original biology, methods, product configurations, sources and source dates preserved",
     "Nine expanded details per page, without duplicate topic summaries",

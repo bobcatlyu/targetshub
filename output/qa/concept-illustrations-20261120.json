@@ -1,10 +1,10 @@
 {
-  "targets": 122,
+  "targets": 125,
   "originalDrawingsPreserved": 3,
-  "newDrawings": 119,
+  "newDrawings": 122,
   "unassigned": 0,
-  "uniqueSvgOutputs": 122,
-  "dataHash": "6ab09a22c2a9",
+  "uniqueSvgOutputs": 125,
+  "dataHash": "5caf5c1cd2f1",
   "concepts": {
     "pd1": "pd1",
     "vegf": "vegf",
@@ -127,6 +127,9 @@
     "il33": "cytokine",
     "il31": "cytokine",
     "dpp1": "lysosomalProtease",
-    "fxi": "coagulationCascade"
+    "fxi": "coagulationCascade",
+    "cxcr4": "gpcr",
+    "p2x3": "ligandChannel",
+    "nlrp3": "inflammasome"
   }
 }
