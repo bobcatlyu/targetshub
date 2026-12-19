@@ -19,12 +19,16 @@ const STAR_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" st
 const BACK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m5-5-5 5 5 5"/></svg>';
 const LINK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4M8 15l-2 2a3.5 3.5 0 005 5l5-5a3.5 3.5 0 000-5M16 9l2-2a3.5 3.5 0 00-5-5L8 7a3.5 3.5 0 000 5"/></svg>';
 
-function buildPlaybookPage(targetId, { description, mainInnerHtml }) {
+function buildPlaybookPage(targetId, { description, mainInnerHtml, assayGuide }) {
   const file = path.join(root, 'targets', targetId, 'index.html');
   const orig = fs.readFileSync(file, 'utf8');
   const db = loadDB();
   const t = db.targets.find(x => x.id === targetId);
   if (!t) throw new Error('Unknown target: ' + targetId);
+  // Legacy imports still pass the older six-section IL-10 and IL-13 templates.
+  if (!assayGuide && ['il10', 'il13', 'il15'].includes(targetId)) {
+    ({ description, mainInnerHtml, assayGuide } = require('./render-interleukin-playbooks.cjs').prepare(t));
+  }
 
   // 1. Preserve <head> through </header>, adding playbook.css and data-playbook="v2" on <body>
   const mainStart = orig.indexOf('<main id="main"');
@@ -90,8 +94,13 @@ ${tocNav}
 ${mainInnerHtml}
 ${relatedAndFooter}
 ${tail}`;
-  fs.writeFileSync(file, html, 'utf8');
-  return { targetId, file, bytes: Buffer.byteLength(html, 'utf8') };
+  const page = ['pd1','vegf'].includes(targetId)
+    ? require('./render-pd1-vegf.cjs').render(html, targetId)
+    : assayGuide || ['glp1', 'gipr'].includes(targetId)
+    ? require('./assay-guide.cjs').update(html, targetId, assayGuide)
+    : html;
+  fs.writeFileSync(file, page, 'utf8');
+  return { targetId, file, bytes: Buffer.byteLength(page, 'utf8') };
 }
 
 module.exports = { buildPlaybookPage, loadDB, esc };

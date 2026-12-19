@@ -1,0 +1,54 @@
+/* Question cards on the two incretin playbooks. */
+#assays #funnel {display:block;scroll-margin-top:76px}
+#assays .pb-assay-title {font-size:16px;line-height:1.55}
+#assays .pb-assay-card[open]>summary {background:var(--pb-surface-tint)}
+#assays .ag-plan {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0;scroll-margin-top:85px}
+.ag-plan+.ag-plan {border-top:1px solid var(--pb-line)}
+.ag-plan b {color:var(--pb-brand);font-size:14px}
+.ag-plan p {margin:5px 0 0;font-size:14px;line-height:1.75;color:var(--pb-ink-2)}
+.ag-plan>div+div {border-left:1px solid var(--pb-line);padding-left:20px}
+.ag-evidence {padding:16px 0 0;border-top:1px solid var(--pb-line)}
+.ag-evidence+.ag-evidence {margin-top:18px}
+.ag-evidence>h4 {font-size:14.5px;margin:0}
+.ag-end {display:flex;justify-content:center;margin-top:14px}
+.ag-evidence>.ag-metric {margin-bottom:12px}
+#assays .pb-assay-sum-left {flex-wrap:nowrap;align-items:baseline}
+.ag-metric {display:block;font-size:12.5px;color:#556b64;margin-top:2px}
+.ag-plot-tag {border:1px solid #c6dcd3;color:var(--pb-brand);padding:2px 8px;border-radius:6px;font-size:12px}
+.ag-result {display:grid;gap:14px;margin:0 0 12px;align-items:center}
+.ag-text {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ag-text>div {padding:12px 15px;border-radius:8px;background:var(--pb-surface-tint);color:var(--pb-brand)}
+.ag-text>div+div {background:var(--pb-warn-bg);color:var(--pb-warn-ink)}
+.ag-text b {font-size:13px}
+.ag-text p {margin:4px 0 0;color:var(--pb-ink-2);font-size:14px;line-height:1.75}
+.ag-count-1 {grid-template-columns:minmax(238px,34%) 1fr}
+.ag-count-1 .ag-text {grid-template-columns:1fr}
+.ag-plots {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ag-count-1 .ag-plots {grid-template-columns:1fr}
+.ag-count-3 .ag-plots {grid-template-columns:repeat(3,minmax(0,1fr))}
+.ag-plots figure {margin:0;padding:12px;border:1px solid var(--pb-line);border-radius:9px;text-align:center;font-size:12.5px;line-height:1.8;color:var(--pb-muted)}
+.ag-plots figcaption {font-weight:650;color:var(--pb-ink);font-size:14px}
+.ag-plots img {width:100%;max-width:310px;height:190px;object-fit:contain;display:block;margin:4px auto;cursor:zoom-in}
+.ag-number {font-family:var(--pb-mono);color:var(--pb-ink-2)}
+.ag-number b {font-size:15px;color:var(--pb-brand)}
+.ag-pdf {color:var(--pb-brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ag-credit {font-size:12px;color:var(--pb-muted);margin:-3px 0 15px}
+#assays .pb-prod-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#assays .pb-assay-body,#assays .pb-assay-title {overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .ag-count-3 .ag-plots {grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+}
+@media(max-width:760px){
+  #assays .ag-plan {grid-template-columns:minmax(0,1fr);gap:12px}
+  .ag-plan>div+div {border:0;padding:0}
+  .ag-text,.ag-count-1,.ag-plots,.ag-count-3 .ag-plots,#assays .pb-assay-kv {grid-template-columns:minmax(0,1fr)}
+  #assays details.pb-assay-card>summary {display:grid;grid-template-columns:1fr;gap:7px;padding:12px}
+  #assays .pb-assay-sum-left {gap:8px}
+  #assays .pb-assay-sum-right {margin-left:40px}
+  #assays .pb-chev {margin-left:auto}
+  #assays .pb-assay-body {padding:0 12px 12px}
+}
+@media print {
+  .ag-end {display:none}
+  .ag-plots figure,.ag-text {break-inside:avoid}
+}
